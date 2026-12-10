@@ -7,7 +7,7 @@
 <meta name="claude:search" content="An online store website for MT5 Expert Advisors, TradingView indicators and trading tools for gold (XAUUSD). Visitors browse products by category, switch the language between Khmer, English and Japanese, and place an order paid by ABA KHQR or USDT. Soft light-grey neumorphic design with royal blue buttons, green and red numbers and a bottom tab bar, like a trading control-panel app.">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#e3e5ec"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SGH Store">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: same as the SGH EA Control panel app — calm, clear, numbers first
    IDEA: the store is another screen of that panel: soft raised boxes on grey
@@ -34,7 +34,8 @@ button,input,select{font:inherit}button{cursor:pointer}:focus-visible{outline:2p
 <style>
 .top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;margin-inline-end:auto}
-.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#7d8cf5,#3346c9 70%);box-shadow:var(--sm)}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#1b2a9e;box-shadow:var(--sm);align-content:center;gap:1px;font-family:Poppins,system-ui,sans-serif;font-style:normal}
+.av i{font-style:normal;font-weight:700;font-size:17px;line-height:1;color:#f4c55a}.av em{font-style:normal;font-weight:700;font-size:7px;letter-spacing:1.6px;line-height:1;color:#fff;margin-left:1.6px}
 .logo b{display:block;font-size:22px;line-height:1.1}.logo small{color:var(--mut);font-size:14px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;background:var(--bg);box-shadow:var(--sm);color:var(--up);font-weight:600;font-size:15px}
 .seg{display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--bg);box-shadow:var(--in)}
@@ -42,7 +43,7 @@ button,input,select{font:inherit}button{cursor:pointer}:focus-visible{outline:2p
 .seg button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:3px 3px 8px var(--lo)}
 </style>
 <header class="band top" id="top" style="padding-bottom:8px"><div class="wrap">
-  <a class="logo" href="#top"><span class="av"><svg width="30" height="32" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 0 100 38 50 110 0 38Z" fill="#f4c55a"/><path d="M0 38h100M28 38l22 72 22-72M28 38 50 0l22 38" stroke="#7a5208" stroke-width="4" fill="none"/></svg></span>
+  <a class="logo" href="#top"><span class="av"><i>SGH</i><em>STORE</em></span>
     <span><b>SGH Store</b><small>SGH Smart Gold Hunter</small></span></a>
   <span class="pill">● <span data-i="open"></span></span>
   <div class="seg" role="group" aria-label="Language"><button data-l="km">ខ្មែរ</button><button data-l="en">EN</button><button data-l="ja">日本</button></div>
