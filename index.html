@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGH Smart Gold Hunter Store</title>
+<meta name="claude:search" content="An online store website for MT5 Expert Advisors, TradingView indicators and trading tools for gold (XAUUSD). Visitors browse products by category, switch the language between Khmer, English and Japanese, and place an order paid by ABA KHQR or USDT. Soft light-grey neumorphic design with royal blue buttons, green and red numbers and a bottom tab bar, like a trading control-panel app.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#e3e5ec"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SGH Store">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: same as the SGH EA Control panel app — calm, clear, numbers first
+   IDEA: the store is another screen of that panel: soft raised boxes on grey
+   PICTURE: raised chart card (green/red bars like the panel's PnL chart) with the gold SGH diamond
+   COLOUR/TYPE: grey #e3e5ec neumorphic, royal blue #1a2aa0 active, green #12874f, red #d92e45; Kantumruy Pro
+   LAYOUT: header, hero card, pill tabs + product boxes, steps, contact, bottom tab bar on phones */
+:root{color-scheme:light;--bg:#e3e5ec;--ink:#14161c;--mut:#5d6273;--hi:#ffffff;--lo:#b9bdca;--blue:#1a2aa0;--blue2:#2f44d6;--up:#12874f;--dn:#d92e45;--gold:#d9a22e;
+--out:9px 9px 20px var(--lo),-9px -9px 20px var(--hi);--sm:5px 5px 12px var(--lo),-5px -5px 12px var(--hi);--in:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Kantumruy Pro","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+body.ja{font-family:"Noto Sans JP","Kantumruy Pro",system-ui,sans-serif}
+.band{padding:clamp(22px,3.5vw,52px) max(4.5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}h2{font-size:clamp(24px,3.2vw,34px)}
+button,input,select{font:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+.box{background:var(--bg);border-radius:30px;box-shadow:var(--out)}
+.btn{min-height:46px;padding:10px 22px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:5px 5px 12px var(--lo),-5px -5px 12px var(--hi);transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.soft{background:var(--bg);color:var(--ink);box-shadow:var(--sm)}.btn.soft:active{box-shadow:var(--in)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;margin-inline-end:auto}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#7d8cf5,#3346c9 70%);box-shadow:var(--sm)}
+.logo b{display:block;font-size:22px;line-height:1.1}.logo small{color:var(--mut);font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;background:var(--bg);box-shadow:var(--sm);color:var(--up);font-weight:600;font-size:15px}
+.seg{display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--bg);box-shadow:var(--in)}
+.seg button{min-height:40px;min-width:52px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:3px 3px 8px var(--lo)}
+</style>
+<header class="band top" id="top" style="padding-bottom:8px"><div class="wrap">
+  <a class="logo" href="#top"><span class="av"><svg width="30" height="32" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 0 100 38 50 110 0 38Z" fill="#f4c55a"/><path d="M0 38h100M28 38l22 72 22-72M28 38 50 0l22 38" stroke="#7a5208" stroke-width="4" fill="none"/></svg></span>
+    <span><b>SGH Store</b><small>SGH Smart Gold Hunter</small></span></a>
+  <span class="pill">● <span data-i="open"></span></span>
+  <div class="seg" role="group" aria-label="Language"><button data-l="km">ខ្មែរ</button><button data-l="en">EN</button><button data-l="ja">日本</button></div>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.hl{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center}
+.hl h1{font-size:clamp(30px,4.4vw,48px);font-weight:700}.hl h1 b{color:var(--blue)}
+.hl p{color:var(--mut);font-size:17px;max-width:34em;margin:12px 0 0}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.chips span{padding:6px 14px;border-radius:999px;box-shadow:var(--sm);font-size:14px;color:var(--mut)}
+.hr{padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:14px}
+.qrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.qrow .sym{font-size:18px;font-weight:600}.qrow .sym span{color:var(--mut);font-weight:400}
+.big{font-size:clamp(38px,6vw,58px);font-weight:700;line-height:1;letter-spacing:-.5px}
+.trend{text-align:end;color:var(--up);font-weight:600}.trend div{font-size:24px}
+.tfs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tfs span{text-align:center;padding:6px 0;border-radius:999px;box-shadow:var(--in);color:var(--up);font-weight:600}
+.fig{position:relative;height:150px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.smp{font-size:13px;color:var(--mut)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:12px"><div class="wrap hero">
+  <div class="box hl">
+    <h1 data-i="h1"></h1>
+    <p data-i="lead"></p>
+    <div class="cta"><a class="btn" href="#products" data-i="shop"></a><a class="btn soft" href="https://t.me/songhy8888" data-i="ask"></a></div>
+    <div class="chips"><span>MT5 EA</span><span>TradingView</span><span>XAUUSD</span><span>ABA KHQR · USDT</span></div>
+  </div>
+  <div class="box hr" aria-label="Sample gold chart">
+    <div class="qrow"><div><div class="sym">XAUUSD <span>Bid</span></div><div class="big">3,733.11</div></div>
+      <div class="trend"><span data-i="upT"></span><div>+28.40</div></div></div>
+    <div class="tfs"><span>M5 ▲</span><span>H1 ▲</span><span>H4 ▲</span><span>D1 ▲</span></div>
+    <div class="fig"><svg id="bars" aria-hidden="true"></svg></div>
+    <div class="smp" data-i="smp"></div>
+  </div>
+</div></section>
+
+<style>
+.ph{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.search{width:100%;max-width:360px;min-height:48px;padding:8px 20px;border-radius:999px;border:0;background:var(--bg);box-shadow:var(--in);color:var(--ink);font-size:16px}
+.tabs{display:flex;gap:6px;padding:6px;border-radius:999px;box-shadow:var(--in);overflow-x:auto;margin:22px 0 26px;width:max-content;max-width:100%}
+.tabs button{flex:none;min-height:42px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:3px 3px 8px var(--lo)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px}
+.card{padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:13px;font-weight:600;color:var(--blue);padding:4px 12px;border-radius:999px;box-shadow:var(--in)}
+.ver{font-size:13px;color:var(--mut)}
+.card h3{font-size:21px;font-weight:700}.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.feat{display:flex;gap:8px;flex-wrap:wrap}.feat span{font-size:13px;padding:3px 10px;border-radius:999px;box-shadow:var(--sm)}
+.price{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.price b{font-size:28px;color:var(--up);white-space:nowrap}.price b small{font-size:14px;margin-inline-start:3px}
+.empty{color:var(--mut);padding:30px 0}.note{font-size:13px;color:var(--mut);margin-top:18px}
+</style>
+<section class="band" id="products"><div class="wrap">
+  <div class="ph"><h2 data-i="pTitle"></h2><input class="search" id="q" type="search"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" data-i="sample"></p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:24px}
+.step{padding:20px;border-radius:26px}
+.step b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-size:19px;margin-bottom:12px;box-shadow:var(--sm)}
+.step h3{font-size:17px;margin-bottom:4px}.step p{margin:0;color:var(--mut);font-size:15px}
+.pay{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px}
+.pay>div{flex:1 1 260px;padding:20px;border-radius:26px}
+.pay h3{font-size:18px;color:var(--blue)}.pay p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.pay>div{display:flex;flex-direction:column;gap:12px}
+.qr{display:block;width:100%;max-width:300px;margin:6px auto 0;border-radius:22px;box-shadow:var(--sm);background:#fff}
+.acct{display:flex;justify-content:space-between;padding:10px 18px;border-radius:999px;box-shadow:var(--in)}.acct span{color:var(--mut)}.acct b{white-space:nowrap}
+.addr{font-weight:600;font-size:15px;overflow-wrap:anywhere;padding:12px 18px;border-radius:20px;box-shadow:var(--in);text-align:center}
+.cpa{align-self:center}
+.warnN{color:var(--dn);font-size:14px;margin:0}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="buy"><div class="wrap">
+  <h2 data-i="bTitle"></h2>
+  <div class="steps" id="steps"></div>
+  <div class="pay">
+    <div class="box"><h3>ABA KHQR</h3><p data-i="aba"></p><img class="qr" src="aba-qr.png" alt="ABA KHQR SONGHY SEU" loading="lazy">
+      <div class="acct"><span>KHR</span><b>002 603 301</b></div><div class="acct"><span>USD</span><b>002 932 577</b></div></div>
+    <div class="box"><h3>USDT · TRON (TRC20)</h3><p data-i="usdt"></p><img class="qr" src="usdt-qr.png" alt="USDT TRC20 wallet QR" loading="lazy">
+      <div class="addr">TEeJViRiqtRfDfSykJj4uhNfuX5gRDVx5M</div><button class="btn soft cpa" type="button" data-i="copyA"></button></div>
+  </div>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;padding:clamp(22px,3vw,34px)}
+.clist{display:grid;gap:14px}
+.clist a,.clist div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;border-radius:999px;box-shadow:var(--sm);color:var(--ink);text-decoration:none}
+.clist span{color:var(--mut)}.clist b{white-space:nowrap;color:var(--blue)}
+.warn{font-size:14px;color:var(--mut);padding:12px 16px;border-radius:18px;box-shadow:var(--in);margin-top:16px}
+footer{padding:10px 16px 24px;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contact"><div class="wrap box ct">
+  <div><h2 data-i="cTitle"></h2><p style="color:var(--mut)" data-i="cLead"></p><p class="warn" data-i="risk"></p></div>
+  <div class="clist">
+    <a href="https://t.me/songhy8888"><span>Telegram</span><b>@songhy8888</b></a>
+    <div><span data-i="phone"></span><b>070 886 500</b></div>
+    <div><span>Email</span><b>sshsonghy@gmail.com</b></div>
+  </div>
+</div></section>
+<footer>© 2026 SGH Smart Gold Hunter · CEO SEU SONGHY · Phnom Penh</footer>
+
+<style>
+.tabbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px;border-radius:30px;background:rgba(227,229,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--out);z-index:30}
+.tabbar a{display:grid;justify-items:center;gap:2px;padding:6px 0;border-radius:22px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:500}
+.tabbar a.on{color:var(--blue);box-shadow:var(--in)}
+.tabbar svg{width:24px;height:24px}
+</style>
+<nav class="tabbar" id="tb">
+  <a href="#top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3Z"/></svg><span data-i="tHome"></span></a>
+  <a href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span data-i="navP"></span></a>
+  <a href="#buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.5 11h11L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span data-i="navB"></span></a>
+  <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4 3 11l7 2 2 7Z"/><path d="m10 13 4-4"/></svg><span data-i="navC"></span></a>
+</nav>
+
+<style>
+dialog{max-width:520px;width:calc(100% - 24px);border:0;border-radius:30px;background:var(--bg);box-shadow:0 30px 70px rgba(40,46,70,.35);color:var(--ink);padding:0}
+dialog::backdrop{background:rgba(120,126,145,.45);backdrop-filter:blur(6px)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 6px}
+.dh h3{font-size:20px}.x{width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);box-shadow:var(--sm);color:var(--mut);font-size:22px}
+.db{padding:14px 22px 22px;display:grid;gap:14px}
+.db label{display:grid;gap:6px;font-size:15px;color:var(--mut)}
+.db input,.db select{min-height:48px;padding:8px 18px;border-radius:999px;border:0;background:var(--bg);box-shadow:var(--in);color:var(--ink);font-size:16px}
+.sum{display:flex;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:22px;box-shadow:var(--sm)}
+.sum b{color:var(--up);white-space:nowrap}
+.done{white-space:pre-wrap;border-radius:20px;box-shadow:var(--in);padding:14px;font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+</style>
+<dialog id="dlg"><form method="dialog">
+  <div class="dh"><h3 data-i="order"></h3><button class="x" value="cancel" aria-label="Close">×</button></div>
+  <div class="db" id="db"></div>
+</form></dialog>
+
+<script>
+{
+const P=[
+ {id:"spider",cat:"ea",name:"SGH Spider",v:"MT5",price:"29.90",d:{km:"EA ចូលតាមពណ៌ទៀន H1 មាន Grid និង Overlap បិទ Basket ជាមួយគ្នា។",en:"H1 candle-colour EA with grid, overlap and basket take-profit.",ja:"H1ローソク足の色でエントリー、グリッドとオーバーラップ、バスケット利確。"},f:["XAUUSD","Grid + Overlap","Basket TP"]},
+ {id:"mtf",cat:"ea",name:"SGH MTF Trend",v:"MT5",price:"29.90",d:{km:"អានទិសដៅគ្រប់ Timeframe ចូលនៅពេលទៀន M1 បិទ ហើយគណនា Lot ស្វ័យប្រវត្តិ។",en:"Reads trend on every timeframe, enters on M1 close with auto lot.",ja:"全時間足のトレンドを判定し、M1確定でエントリー、ロット自動計算。"},f:["All-TF trend","Auto lot","Basket TP"]},
+ {id:"cycle",cat:"ea",name:"CycleHedger Pro",v:"MT5",price:"29.90",d:{km:"EA Hedge / Zone Recovery មាន Phase ១-១២ និងគោលដៅប្រាក់ចំណេញថាមវន្ត។",en:"Hedge / zone-recovery EA with phases 1–12 and a dynamic target.",ja:"フェーズ1〜12のヘッジ／ゾーンリカバリーEA、動的ターゲット付き。"},f:["Hedge","Zone recovery","Dynamic target"]},
+ {id:"pullback",cat:"ea",name:"SGH TrendPullback ATR",v:"MT5",price:"29.90",d:{km:"ចូលតាម Pullback ក្នុងទិសដៅ Trend មាន SL/TP ផ្អែកលើ ATR គ្មាន Grid។",en:"Trend-pullback entries with ATR-based SL/TP, no grid.",ja:"トレンド押し目エントリー、ATRベースのSL/TP、グリッドなし。"},f:["SL/TP ATR","No grid","XAUUSD"]},
+ {id:"diamond",cat:"tool",name:"SGH Diamond Manual Trade",v:"MT5 · MT4",price:"29.90",d:{km:"ផ្ទាំងជួញដូរដោយដៃ មានកម្រិត SGH Levels និង Diamonds បង្ហាញលើក្រាហ្វ។",en:"Manual-trading panel with SGH Levels and Diamonds drawn on the chart.",ja:"SGH Levels と Diamonds をチャートに表示する裁量トレードパネル。"},f:["One-click panel","Levels","MT4 + MT5"]},
+ {id:"autosltp",cat:"tool",name:"SGH AutoSLTP Manager",v:"MT5",price:"29.90",d:{km:"ដាក់ SL/TP, Break-even និង Trailing ស្វ័យប្រវត្តិ សម្រាប់ការបើកដោយដៃពីទូរស័ព្ទ។",en:"Auto SL/TP, break-even and trailing for trades opened on your phone.",ja:"スマホで建てたポジションにSL/TP・建値・トレーリングを自動設定。"},f:["Auto SL/TP","Break-even","Trailing"]},
+ {id:"pa",cat:"ind",name:"SGH Price Action Pro",v:"TradingView",price:"19.90",d:{km:"សញ្ញា BUY/SELL មាន TP1/TP2/TP3 និង SL បង្ហាញភ្លាមលើក្រាហ្វ។",en:"BUY/SELL signals with TP1/TP2/TP3 and SL drawn on the chart.",ja:"BUY/SELLシグナル、TP1/TP2/TP3とSLをチャートに表示。"},f:["Signals","TP1-3 + SL","Alerts"]},
+ {id:"levels",cat:"ind",name:"SGH Levels & Diamonds",v:"TradingView",price:"19.90",d:{km:"កម្រិត OP / KTR និងសញ្ញា Diamond ពីរដំណាក់កាល។",en:"OP / KTR levels with a two-stage diamond signal.",ja:"OP/KTRレベルと2段階ダイヤモンドシグナル。"},f:["OP / KTR","Diamond signal"]},
+ {id:"sweep",cat:"ind",name:"SONGHY Session Sweep Dash",v:"TradingView",price:"19.90",d:{km:"High/Low តាម Session, Liquidity Sweep, CHoCH/BOS និងផ្ទាំង Trend។",en:"Session high/low, liquidity sweeps, CHoCH/BOS and a trend dashboard.",ja:"セッション高安、流動性スイープ、CHoCH/BOS、トレンドダッシュボード。"},f:["Sessions","CHoCH / BOS","Dashboard"]}
+];
+const T={
+km:{open:"ហាងកំពុងបើក",tHome:"ទំព័រដើម",navP:"ផលិតផល",navB:"របៀបទិញ",navC:"ទំនាក់ទំនង",h1:"EA និង Indicator សម្រាប់ <b>មាស XAUUSD</b>",lead:"ឧបករណ៍ជួញដូរដែលបង្កើតដោយ SGH Smart Gold Hunter សម្រាប់ MT5 និង TradingView។ ទិញ បង់ប្រាក់ ហើយទទួល License សម្រាប់គណនីរបស់អ្នក។",shop:"មើលផលិតផល",ask:"សួរតាម Telegram",upT:"Uptrend",smp:"ក្រាហ្វ និងតម្លៃខាងលើជាគំរូ",pTitle:"ផលិតផលទាំងអស់",search:"ស្វែងរកផលិតផល…",all:"ទាំងអស់",ea:"EA",ind:"Indicator",tool:"ឧបករណ៍",buy:"ទិញឥឡូវ",none:"រកមិនឃើញផលិតផល",sample:"EA គ្រប់ប្រភេទ 29.90 USD · Indicator 19.90 USD",bTitle:"របៀបទិញ ៤ ជំហាន",s:[["ជ្រើសផលិតផល","ចុច «ទិញឥឡូវ» លើផលិតផលដែលចង់បាន។"],["បំពេញព័ត៌មាន","លេខគណនី MT5 ឬឈ្មោះ TradingView និងវិធីបង់ប្រាក់។"],["បង់ប្រាក់","ស្កេន ABA KHQR ឬផ្ញើ USDT ហើយចម្លងលេខប្រតិបត្តិការ។"],["ទទួល License","ផ្ញើការបញ្ជាទិញតាម Telegram ទទួលឯកសារ និង License។"]],aba:"ស្កេន QR ក្នុងកម្មវិធី ABA Mobile ឬធនាគារណាមួយដែលគាំទ្រ KHQR។",usdt:"ផ្ញើ USDT តាមបណ្តាញ TRON (TRC20) តែប៉ុណ្ណោះ។ ផ្ញើខុសបណ្តាញ ប្រាក់អាចបាត់។",copyA:"ចម្លងអាសយដ្ឋាន",payH:"ស្កេន ឬផ្ញើទៅទីនេះ",cTitle:"ទំនាក់ទំនង SGH",cLead:"មានសំណួរអំពី EA, ការដំឡើង ឬ License? ទាក់ទងមកយើងបានគ្រប់ពេល។",risk:"ការជួញដូរ Forex និងមាសមានហានិភ័យខ្ពស់។ លទ្ធផលពីមុនមិនធានាលទ្ធផលពេលអនាគតទេ។",phone:"ទូរស័ព្ទ",order:"បញ្ជាទិញ",acc:"លេខគណនី MT5 / ឈ្មោះ TradingView",name:"ឈ្មោះរបស់អ្នក",pm:"វិធីបង់ប្រាក់",tx:"លេខប្រតិបត្តិការ (បន្ទាប់ពីបង់)",next:"បង្កើតការបញ្ជាទិញ",copy:"ចម្លង",tg:"ផ្ញើតាម Telegram",ok:"ចម្លងរួច ✓",need:"សូមបំពេញលេខគណនី និងឈ្មោះ",doneT:"ចម្លងសារខាងក្រោម ហើយផ្ញើទៅ @songhy8888 តាម Telegram៖",total:"សរុប"},
+en:{open:"Store open",tHome:"Home",navP:"Products",navB:"How to buy",navC:"Contact",h1:"EAs and indicators for <b>gold XAUUSD</b>",lead:"Trading tools built by SGH Smart Gold Hunter for MT5 and TradingView. Buy, pay, and receive a license for your own account.",shop:"Browse products",ask:"Ask on Telegram",upT:"Uptrend",smp:"Chart and price above are samples",pTitle:"All products",search:"Search products…",all:"All",ea:"EA",ind:"Indicators",tool:"Tools",buy:"Buy now",none:"No products found",sample:"All EAs 29.90 USD · Indicators 19.90 USD",bTitle:"Buy in 4 steps",s:[["Pick a product","Tap “Buy now” on the product you want."],["Fill in details","Your MT5 account number or TradingView name and payment method."],["Pay","Scan ABA KHQR or send USDT, then copy the transaction ID."],["Get your license","Send the order on Telegram and receive the file and license."]],aba:"Scan the QR in ABA Mobile or any bank app that supports KHQR.",usdt:"Send USDT on the TRON (TRC20) network only. Sending on another network can lose the funds.",copyA:"Copy address",payH:"Scan or send here",cTitle:"Contact SGH",cLead:"Questions about an EA, installation or licenses? Reach us any time.",risk:"Trading forex and gold carries high risk. Past results do not guarantee future results.",phone:"Phone",order:"Order",acc:"MT5 account no. / TradingView name",name:"Your name",pm:"Payment method",tx:"Transaction ID (after paying)",next:"Create order",copy:"Copy",tg:"Send on Telegram",ok:"Copied ✓",need:"Please fill in account and name",doneT:"Copy the message below and send it to @songhy8888 on Telegram:",total:"Total"},
+ja:{open:"営業中",tHome:"ホーム",navP:"商品",navB:"購入方法",navC:"お問い合わせ",h1:"<b>ゴールド XAUUSD</b> 向け EA とインジケーター",lead:"SGH Smart Gold Hunter が開発した MT5・TradingView 用トレードツール。購入・お支払い後、ご自身の口座用ライセンスをお届けします。",shop:"商品を見る",ask:"Telegramで質問",upT:"上昇トレンド",smp:"上のチャートと価格はサンプルです",pTitle:"全商品",search:"商品を検索…",all:"すべて",ea:"EA",ind:"インジケーター",tool:"ツール",buy:"今すぐ購入",none:"商品が見つかりません",sample:"EA 一律 29.90 USD · インジケーター 19.90 USD",bTitle:"4ステップで購入",s:[["商品を選ぶ","欲しい商品の「今すぐ購入」をタップ。"],["情報を入力","MT5口座番号またはTradingView名、支払方法。"],["お支払い","ABA KHQRをスキャン、またはUSDTを送金し取引IDをコピー。"],["ライセンス受取","Telegramで注文を送り、ファイルとライセンスを受け取る。"]],aba:"ABA Mobile または KHQR 対応の銀行アプリでQRをスキャン。",usdt:"USDTは TRON（TRC20）ネットワークのみで送金してください。他のネットワークでは資金を失う恐れがあります。",copyA:"アドレスをコピー",payH:"こちらをスキャン／送金",cTitle:"SGH へのお問い合わせ",cLead:"EA・インストール・ライセンスのご質問はお気軽にどうぞ。",risk:"FXおよびゴールド取引には高いリスクがあります。過去の成績は将来の成績を保証しません。",phone:"電話",order:"ご注文",acc:"MT5口座番号 / TradingView名",name:"お名前",pm:"支払方法",tx:"取引ID（支払後）",next:"注文を作成",copy:"コピー",tg:"Telegramで送信",ok:"コピーしました ✓",need:"口座番号とお名前を入力してください",doneT:"下のメッセージをコピーし、Telegramで @songhy8888 に送信してください：",total:"合計"}
+};
+let L="km",C="all";try{L=localStorage.getItem("sgh-lang")||"km"}catch(e){}
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cats=["all","ea","ind","tool"];
+function renderGrid(){
+  const t=T[L],q=$("#q").value.trim().toLowerCase();
+  const list=P.filter(p=>(C=="all"||p.cat==C)&&(!q||(p.name+" "+p.d[L]).toLowerCase().includes(q)));
+  $("#grid").innerHTML=list.length?list.map(p=>`<article class="card box"><div class="t"><span class="tag">${t[p.cat]}</span><span class="ver">${p.v}</span></div><h3>${p.name}</h3><p>${p.d[L]}</p><div class="feat">${p.f.map(x=>`<span>${x}</span>`).join("")}</div><div class="price"><b>${p.price}<small>USD</small></b><button class="btn" data-buy="${p.id}">${t.buy}</button></div></article>`).join(""):`<p class="empty">${t.none}</p>`;
+}
+function render(){
+  const t=T[L];document.documentElement.lang=L;document.body.classList.toggle("ja",L=="ja");
+  document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(t[k]!=null)e.innerHTML=t[k]});
+  $("#q").placeholder=t.search;
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==L));
+  $("#tabs").innerHTML=cats.map(c=>`<button data-c="${c}" aria-pressed="${c==C}">${t[c]}</button>`).join("");
+  $("#steps").innerHTML=t.s.map((s,i)=>`<div class="step box"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+  renderGrid();
+}
+function openBuy(id){
+  const p=P.find(x=>x.id==id),t=T[L];
+  $("#db").innerHTML=`<div class="sum"><span>${p.name} · ${p.v}</span><b>${t.total} ${p.price} USD</b></div>
+  <label>${t.name}<input id="fn" autocomplete="name"></label>
+  <label>${t.acc}<input id="fa"></label>
+  <label>${t.pm}<select id="fp"><option>ABA KHQR</option><option>USDT TRC20</option></select></label>
+  <div id="pv"></div>
+  <label>${t.tx}<input id="ft"></label>
+  <p id="err" style="color:var(--dn);margin:0"></p>
+  <button type="button" class="btn" id="mk">${t.next}</button>`;
+  const pv=()=>{const u=$("#fp").value.startsWith("USDT");$("#pv").innerHTML=u?`<p class="warnN">${t.usdt}</p><img class="qr" src="usdt-qr.png" alt="USDT TRC20 QR"><div class="addr">TEeJViRiqtRfDfSykJj4uhNfuX5gRDVx5M</div><button class="btn soft cpa" type="button" style="display:flex;margin:10px auto 0">${t.copyA}</button>`:`<img class="qr" src="aba-qr.png" alt="ABA KHQR"><div class="acct" style="margin-top:10px"><span>KHR</span><b>002 603 301</b></div><div class="acct" style="margin-top:10px"><span>USD</span><b>002 932 577</b></div>`};
+  $("#fp").onchange=pv;pv();
+  $("#mk").onclick=()=>{
+    const n=$("#fn").value.trim(),a=$("#fa").value.trim();
+    if(!n||!a){$("#err").textContent=t.need;return}
+    const msg=`SGH ORDER\nProduct: ${p.name} (${p.v})\nPrice: ${p.price} USD\nName: ${n}\nAccount: ${a}\nPayment: ${$("#fp").value}\nTx ID: ${$("#ft").value.trim()||"-"}`;
+    $("#db").innerHTML=`<p style="margin:0;color:var(--mut)">${t.doneT}</p><div class="done">${esc(msg)}</div><div class="row"><button type="button" class="btn" id="cp">${t.copy}</button><a class="btn soft" href="https://t.me/songhy8888">${t.tg}</a></div>`;
+    $("#cp").onclick=async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent=t.ok}catch(_){}};
+  };
+  $("#dlg").showModal();
+}
+document.addEventListener("click",e=>{
+  const l=e.target.closest(".seg button");if(l){L=l.dataset.l;try{localStorage.setItem("sgh-lang",L)}catch(_){}render();return}
+  const c=e.target.closest("#tabs button");if(c){C=c.dataset.c;render();return}
+  const k=e.target.closest(".cpa");if(k){const o=k.textContent;navigator.clipboard.writeText("TEeJViRiqtRfDfSykJj4uhNfuX5gRDVx5M").then(()=>{k.textContent=T[L].ok;setTimeout(()=>k.textContent=o,1500)}).catch(()=>{});return}
+  const b=e.target.closest("[data-buy]");if(b){openBuy(b.dataset.buy);return}
+  const a=e.target.closest(".tabbar a");if(a){document.querySelectorAll(".tabbar a").forEach(x=>x.classList.toggle("on",x==a))}
+});
+$("#q").addEventListener("input",renderGrid);
+// panel-style PnL bars
+const vals=[2,3,2,0,3,2,4,-6,3,0,5,4,8,3,2,0,14,32,18,9,4,0,10,12,4,-2];
+const s=$("#bars");
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,mid=H*.68,mx=32,bw=W/vals.length;
+  s.innerHTML=`<line x1="0" y1="${mid}" x2="${W}" y2="${mid}" stroke="#9aa0b2" stroke-width="1.5"/>`+vals.map((v,i)=>{const h=Math.max(3,Math.abs(v)/mx*(v<0?H-mid-6:mid-6));const x=i*bw+bw*.18,w=bw*.64;
+  return v>=0?`<rect x="${x}" y="${mid-h}" width="${w}" height="${h}" rx="2" fill="#12874f"/>`:`<rect x="${x}" y="${mid}" width="${w}" height="${h}" rx="2" fill="#d92e45"/>`}).join("")};
+const ro=new ResizeObserver(draw);ro.observe(s);
+render();
+}
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
